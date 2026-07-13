@@ -1,0 +1,30 @@
+import requests
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_KEY = os.getenv("OPENWEATHER_API_KEY")
+
+
+
+def get_weather(city):
+
+    url = "https://api.openweathermap.org/data/2.5/weather"
+
+    params = {
+        "q": city,
+        "appid": API_KEY,
+        "units": "imperial"
+    }
+
+    response = requests.get(url, params=params)
+
+    data = response.json()
+
+    print(data)
+
+    return {
+        "temperature": data["main"]["temp"],
+        "description": data["weather"][0]["description"],
+    }
