@@ -1,0 +1,1 @@
+Short test project to practice building a full-stack app. Used Flask for the Python backend, and then frontend using HTML, JavaScript, and CSS. I used the OpenWeather API to get weather for the city the user enters.
